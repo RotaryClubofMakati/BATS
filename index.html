@@ -269,7 +269,7 @@ Launched in February 1988, the Books Across the Seas (BATS) program is a testame
       </div>
       <div class="request-filters" style="margin-top:14px">
         <div><label>Search Requests</label><input id="requestSearch" placeholder="Request no., school, organization, book..." oninput="renderBookRequests()"></div>
-        <div><label>Status</label><select id="requestStatusFilter" onchange="renderBookRequests()"><option value="">All Statuses</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Preparing</option><option>Rejected</option><option>Ready for Pickup</option><option>Released</option><option>Picked Up</option><option>Delivered</option><option>Completed</option></select></div>
+        <div><label>Status</label><select id="requestStatusFilter" onchange="renderBookRequests()"><option value="">All Statuses</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Preparing</option><option>Rejected</option><option>Ready for Pickup</option><option>Completed</option></select></div>
         <div><label>Sort</label><select id="requestSort" onchange="renderBookRequests()"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="book">Book Title A–Z</option><option value="subject">Subject → Grade → Book</option><option value="grade">Grade → Subject → Book</option><option value="qtyDesc">Highest Quantity</option><option value="school">School / Library A–Z</option><option value="requestor">Requester A–Z</option></select></div>
       </div>
       <div id="requestSummary" class="req-summary"></div>
@@ -279,7 +279,7 @@ Launched in February 1988, the Books Across the Seas (BATS) program is a testame
 </div>
 
 
-<div id="adminProgressTab" class="tab-panel"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0">Request In Progress</h2><div class="small">Track requests from approval through preparation, pickup, release and completion.</div></div><button class="gray" onclick="loadBookRequests();renderProgress()">↻ Refresh Status</button></div><div class="progress-summary"><div class="progress-card">Pending Approval<b id="progPending">0</b></div><div class="progress-card">In Progress<b id="progInProgress">0</b></div><div class="progress-card">Preparing<b id="progPreparing">0</b></div><div class="progress-card">Ready for Pickup<b id="progReady">0</b></div><div class="progress-card">Released<b id="progReleased">0</b></div><div class="progress-card">Completed<b id="progCompleted">0</b></div></div><div class="request-filters"><div><label>Search</label><input id="progressSearch" placeholder="Request, school, recipient, book..." oninput="renderProgress()"></div><div><label>Status</label><select id="progressStatus" onchange="renderProgress()"><option value="">All Statuses</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Preparing</option><option>Ready for Pickup</option><option>Released</option><option>Picked Up</option><option>Delivered</option><option>Completed</option><option>Rejected</option></select></div><div><label>Pickup Date</label><input id="progressPickupFilter" type="date" onchange="renderProgress()"></div></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Requester / School</th><th>Book</th><th>Qty</th><th>Status</th><th>Request Date</th><th>Preparing Date</th><th>Pickup Date</th><th>Release Date</th><th>Last Update</th><th>Action</th></tr></thead><tbody id="progressBody"></tbody></table></div></div></div>
+<div id="adminProgressTab" class="tab-panel"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0">Request In Progress</h2><div class="small">Track requests from approval through preparation, pickup, release and completion.</div></div><button class="gray" onclick="loadBookRequests();renderProgress()">↻ Refresh Status</button></div><div class="progress-summary"><div class="progress-card">Pending Approval<b id="progPending">0</b></div><div class="progress-card">In Progress<b id="progInProgress">0</b></div><div class="progress-card">Preparing<b id="progPreparing">0</b></div><div class="progress-card">Ready for Pickup<b id="progReady">0</b></div><div class="progress-card">Released<b id="progReleased">0</b></div><div class="progress-card">Completed<b id="progCompleted">0</b></div></div><div class="request-filters"><div><label>Search</label><input id="progressSearch" placeholder="Request, school, recipient, book..." oninput="renderProgress()"></div><div><label>Status</label><select id="progressStatus" onchange="renderProgress()"><option value="">All Statuses</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Preparing</option><option>Ready for Pickup</option><option>Completed</option><option>Rejected</option></select></div><div><label>Pickup Date</label><input id="progressPickupFilter" type="date" onchange="renderProgress()"></div></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Requester / School</th><th>Book</th><th>Qty</th><th>Status</th><th>Request Date</th><th>Preparing Date</th><th>Pickup Date</th><th>Release Date</th><th>Last Update</th><th>Action</th></tr></thead><tbody id="progressBody"></tbody></table></div></div></div>
 
 <div id="adminCompletedTab" class="tab-panel"><div class="card request-list">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -1089,16 +1089,16 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   window.progressActions=function(r){
     const role=getRole(),id=("'"+String(r.requestId||'').replace(/['"\\]/g,'')+"'"),k=String(r.status||'Pending Approval').toLowerCase();
     const prepared=['in progress','preparing','ready for pickup','released'].includes(k);
-    const wh='<button type="button" class="green" onclick="openWarehouseDate('+id+',\'Picked Up\')">✓ Picked Up</button><button type="button" onclick="openWarehouseDate('+id+',\'Delivered\')">🚚 Delivered</button>';
+    const wh='<button type="button" class="green" onclick="openWarehouseDate('+id+',\'Completed\')">✓ Complete</button>';
     const finished=(k==='picked up'||k==='delivered');
     if(role==='warehouse'){
       if(k==='pending approval'||k==='approved')return '<small>Waiting for supervisor to send dates</small>';
       if(finished)return '<small>'+esc(r.status)+'</small>';
       const b=(st,lbl,cls)=>'<button type="button" class="'+cls+'" onclick="openWarehouseDate('+id+',\''+st+'\')">'+lbl+'</button>';
-      return b('Preparing','📦 Preparing','gray')+b('Ready for Pickup','For Pickup','gray')+b('Picked Up','✓ Picked Up','green')+b('Delivered','🚚 Delivered','');
+      return b('Preparing','📦 Preparing','gray')+b('Ready for Pickup','For Pickup','gray')+b('Completed','✓ Complete','green');
     }
     // admin + supervisor: everything + warehouse options
-    return origActions(r)+(prepared?wh:'')+(finished?'<button type="button" class="green" data-request-action="complete" data-request-id="'+esc(String(r.requestId||''))+'">✓ Complete</button>':'');
+    return origActions(r)+(prepared?wh:'')+((finished&&k!=='completed')?'<button type="button" class="green" data-request-action="complete" data-request-id="'+esc(String(r.requestId||''))+'">✓ Complete</button>':'');
   };
 
   window.warehouseMark=async function(id,status){
@@ -1218,11 +1218,11 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
       if(k==='pending approval'||k==='approved'||k==='rejected')return false;   // not yet approved: stays in Book Requests only
       return (!st||String(r.status||'Pending Approval').trim()===st)&&(!pd||String(r.pickupDate||'')===pd)&&(!q||[r.requestId,r.requestor,r.organization,r.school,titleOf(r),r.subject,r.grade].some(v=>key(v).includes(q)))});
     a.sort((x,y)=>String(x.preparingDate||'9999').localeCompare(String(y.preparingDate||'9999'))||new Date(y.updatedDate||0)-new Date(x.updatedDate||0));
-    body.innerHTML=a.map(r=>'<tr><td><button type="button" class="request-number-btn" data-request-details="'+esc(String(r.requestId||''))+'">'+esc(r.requestId)+'</button></td><td>'+esc(r.requestor)+'<br><small>'+esc(r.school||r.organization)+'</small></td><td>'+window.bookListBtn(r)+'</td><td class="num"><span class="qty-big">'+qtyOf(r)+'</span></td><td><span class="status-pill '+requestStatusClass(r.status)+'">'+esc(r.status||'Pending Approval')+'</span></td><td>'+esc(requestDate(r.requestDate))+'</td><td>'+(line('Planned',r.preparingDate)+line('Prepared',r.preparedDate)||'—')+'</td><td>'+(line('Planned',r.pickupDate)+line('For pickup',r.readyDate)||'—')+'</td><td>'+(line('Picked up',r.pickedUpDate)+line('Delivered',r.deliveredDate)+line('Released',r.releaseDate)||'—')+'</td><td>'+esc(requestDate(r.updatedDate))+'<br><small>'+esc(r.handledBy||'')+'</small></td><td><div class="progress-actions">'+progressActions(r)+'</div></td></tr>').join('')||'<tr><td colspan="11" class="request-empty">No requests found.</td></tr>';
+    body.innerHTML=a.map(r=>'<tr><td><button type="button" class="request-number-btn" data-request-details="'+esc(String(r.requestId||''))+'">'+esc(r.requestId)+'</button></td><td>'+esc(r.requestor)+'<br><small>'+esc(r.school||r.organization)+'</small></td><td>'+window.bookListBtn(r)+'</td><td class="num"><span class="qty-big">'+qtyOf(r)+'</span></td><td><span class="status-pill '+requestStatusClass(r.status)+'">'+esc(r.status||'Pending Approval')+'</span></td><td>'+esc(requestDate(r.requestDate))+'</td><td>'+(line('Planned',r.preparingDate)+line('Prepared',r.preparedDate)||'—')+'</td><td>'+(line('Planned',r.pickupDate)+line('For pickup',r.readyDate)||'—')+'</td><td>'+(line('Completed',r.releaseDate||r.pickedUpDate||r.deliveredDate)||'—')+'</td><td>'+esc(requestDate(r.updatedDate))+'<br><small>'+esc(r.handledBy||'')+'</small></td><td><div class="progress-actions">'+progressActions(r)+'</div></td></tr>').join('')||'<tr><td colspan="11" class="request-empty">No requests found.</td></tr>';
   };
   // rename headers in the In Progress table
   const ph=document.querySelector('#adminProgressTab thead tr');
-  if(ph)ph.innerHTML='<th>Request</th><th>Requester / School</th><th>Book</th><th class="num">Qty</th><th>Status</th><th>Request Date</th><th>Preparing</th><th>Pickup</th><th>Picked Up / Delivered</th><th>Last Update</th><th>Action</th>';
+  if(ph)ph.innerHTML='<th>Request</th><th>Requester / School</th><th>Book</th><th class="num">Qty</th><th>Status</th><th>Request Date</th><th>Preparing</th><th>Pickup</th><th>Completed</th><th>Last Update</th><th>Action</th>';
 
   // Warehouse: every step needs a date
   const FIELD={'Preparing':['preparedDate','Date prepared'],'Ready for Pickup':['readyDate','Date ready for pickup'],'Picked Up':['pickedUpDate','Date picked up'],'Delivered':['deliveredDate','Date delivered']};
@@ -1298,13 +1298,13 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   window.frRenumber=renumber;
   const prevOpen=window.openWarehouseDate;
   window.openWarehouseDate=function(id,status){
-    if(status!=='Picked Up'&&status!=='Delivered')return prevOpen(id,status);
+    if(status!=='Picked Up'&&status!=='Delivered'&&status!=='Completed')return prevOpen(id,status);
     if(!adminAuthed()){openAdminLogin();return}
     const r=bookRequests.find(x=>String(x.requestId)===String(id));if(!r){alert('Request not found. Refresh the list.');return}
     if(!inventory.length){alert('Inventory is still loading. Please try again in a moment.');return}
     frId=String(id);frStatus=status;frOrig={};
-    document.getElementById('frTitle').textContent='Final Release – '+status;
-    document.getElementById('frDateLbl').textContent=(status==='Picked Up'?'Date picked up':'Date delivered')+' *';
+    document.getElementById('frTitle').textContent='Final Release – '+(status==='Completed'?'Complete Request':status);
+    document.getElementById('frDateLbl').textContent=(status==='Picked Up'?'Date picked up':status==='Delivered'?'Date delivered':'Date released')+' *';
     document.getElementById('frInfo').innerHTML='<b>'+esc(r.requestId)+'</b> — '+esc(r.requestor)+' / '+esc(r.school||r.organization);
     document.getElementById('frBooks').innerHTML='';
     const items=r.items||[{bookRow:r.bookRow,bookTitle:r.bookTitle,qty:r.qty}];
@@ -1374,7 +1374,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     const total=items.reduce((n,i)=>n+(Number(i.qty)||0),0);
     const st=String(r.status||'').trim();
     const st2=ov.status||st;
-    const how=/deliver/i.test(st2)?'Delivered':/pick/i.test(st2)?'Picked up':(FINISHED.indexOf(st.toLowerCase())>=0?st:'For release');
+    const how=/complet/i.test(st2)?'Released':/deliver/i.test(st2)?'Delivered':/pick/i.test(st2)?'Picked up':(FINISHED.indexOf(st.toLowerCase())>=0?st:'For release');
     const rel=String(r.handledBy||'').replace(/\s*\(.*$/,'');
     const dt=ov.date?(requestDate(ov.date)||ov.date):(FINISHED.indexOf(st.toLowerCase())>=0?(requestDate(dateOf(r))||''):'');
     const rows=items.map((i,n)=>'<tr><td class="c">'+(n+1)+'</td><td>'+esc(i.bookTitle)+'</td><td>'+esc(i.subject)+'</td><td class="c">'+esc(i.grade)+'</td><td class="c">'+esc(i.qty)+'</td></tr>').join('');
