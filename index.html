@@ -1035,7 +1035,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
       card('📝','Request a Book','Requestors open the request link, browse the listed books and submit a request.','green','openPublicRequest()','Request a Book')+
       card('🔐','Staff Workspace','Admin, Supervisor and Warehouse Staff roles are assigned in the RCM Admin Portal (Manage Users).','','openAdminLogin()','Open Staff Workspace');
     const links=document.createElement('div');links.className='share-links';
-    links.innerHTML='<strong>Book request link</strong><div class="flow-steps"><span>1. Requestor</span><span>→ 2. Admin / Supervisor approves + sets dates</span><span>→ 3. Warehouse: Picked Up / Delivered</span></div>'+
+    links.innerHTML='<strong>Book request link</strong><div class="flow-steps"><span>1. Requestor</span><span>→ 2. Admin / Supervisor approves + sets dates</span><span>→ 3. Warehouse: Complete</span></div>'+
       '<p>Send this link to anyone who wants to request books: <code id="reqLinkText">'+requestLink+'</code> <button type="button" id="copyReqLink">🔗 Copy link</button></p>';
     cards.after(links);
   }
@@ -1491,7 +1491,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     <div><label>Date</label><input id="rcDate" type="date"></div>
     <div class="full"><label>Remarks (reason for any change)</label><textarea id="rcRemarks" rows="2" placeholder="e.g. requestor asked for fewer copies / extra books added"></textarea></div>
   </div>
-  <div class="small" style="margin-top:6px">When you later press <b>Picked Up</b> or <b>Delivered</b>, the Final Release window opens with these same quantities.</div>
+  <div class="small" style="margin-top:6px">When you later press <b>Complete</b>, the Final Release window opens with these same quantities.</div>
   <div class="actions"><button class="gray" onclick="closeM('receivingCopyModal')">Close</button><button class="green" onclick="rcPrint()">🖨 Print Receiving Copy</button></div>
 </div></div>
 <script>
