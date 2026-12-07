@@ -706,7 +706,7 @@ function openEditRequest(id){const r=bookRequests.find(x=>String(x.requestId)===
 async function saveEditRequest(){const rows=[...document.querySelectorAll('#erBooks tr')];if(!rows.length){alert('Keep at least one book in the request.');return}
  const r=bookRequests.find(x=>String(x.requestId)===editRequestId)||{};const old=r.items||[];const items=[];const seen=new Set();
  for(const tr of rows){const val=tr.querySelector('.erBook').value,q=Number(tr.querySelector('.erQty').value||0);if(!val||q<=0){alert('Select a book and a quantity of at least 1 for every row.');return}
-  if(seen.has(val)){alert('The same book is listed twice. Combine them into one row.');return}seen.add(val);
+  if(seen.has(val)){const ex=items.find(i=>String(i.bookRow)===String(val)),bb=inventory.find(z=>String(z.row)===String(val));ex.qty+=q;if(bb&&ex.qty>Number(bb.qty||0)){alert('Not enough stock for "'+(bb.title)+'". Available: '+bb.qty);return}continue}seen.add(val);
   const b=inventory.find(z=>String(z.row)===String(val))||old.find(o=>String(o.bookRow)===String(val));if(!b){alert('Book not found.');return}
   const title=b.title||b.bookTitle;if(b.title&&q>Number(b.qty||0)){alert('Not enough stock for "'+title+'". Available: '+b.qty);return}
   items.push({bookRow:val,bookTitle:title,subject:b.subject,grade:b.grade,qty:q});}
@@ -1341,7 +1341,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     for(const tr of rows){
       const row=tr.querySelector('.frBook').value,q=Number(tr.querySelector('.frQty').value||0);
       if(!row||q<=0){alert('Select a book and an actual quantity of at least 1 for every row (or remove the row).');return}
-      if(seen.has(row)){alert('The same book is listed twice. Combine them into one row.');return}seen.add(row);
+      if(seen.has(row)){items.find(x=>String(x.bookRow)===String(row)).qty+=q;continue}seen.add(row);
       const b=inventory.find(z=>String(z.row)===String(row));
       items.push({bookRow:row,bookTitle:b?b.title:'',qty:q});
     }
@@ -1545,7 +1545,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     for(const tr of rows){
       const row=tr.querySelector('.rcBook').value,q=Number(tr.querySelector('.rcQty').value||0);
       if(!row||q<=0){alert('Select a book and an actual quantity of at least 1 for every row (or remove the row).');return}
-      if(seen.has(row)){alert('The same book is listed twice. Combine them into one row.');return}seen.add(row);
+      if(seen.has(row)){items.find(x=>String(x.bookRow)===String(row)).qty+=q;continue}seen.add(row);
       items.push({bookRow:row,qty:q});
     }
     const type=document.getElementById('rcType').value,date=document.getElementById('rcDate').value,remarks=document.getElementById('rcRemarks').value.trim();
